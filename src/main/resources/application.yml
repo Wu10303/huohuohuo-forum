@@ -1,0 +1,67 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # allowPublicKeyRetrieval：MySQL 8 默认 caching_sha2_password 本地连接常需要
+    # useSSL=false：本地开发；上线请改为 true 并配置证书
+    url: jdbc:mysql://localhost:3306/huohuohuo_forum?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    # 凭据只从环境变量注入，仓库不保存真实口令；启动方式见 start.md 与 .env.example
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+    # 禁止 flyway.clean()：校验失败时宁可启动失败，也不能清空整个 schema
+    clean-disabled: true
+    # 约定：已执行过的迁移一律不改（改了会导致 checksum 校验失败）。
+    # 需要变更表结构或数据时，新增 V10/V11... 迁移脚本，见 start.md。
+    # 若本地库因历史原因 checksum 不一致，手动执行 `mvn flyway:repair` 修复元数据；
+    # 不要用配置开启「自动 repair / 校验失败自动 clean」，Spring Boot 2.7 也不绑定这两个属性。
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      enabled: true
+      # 容器层给足余量：业务层实际限制为图片 10MB / 视频 100MB / 头像 5MB
+      # （见 FileUploadController）。只在这里配置，不要再声明 MultipartConfigElement Bean，
+      # 否则 Spring Boot 的 @ConditionalOnMissingBean 会让 Bean 覆盖这里的数值。
+      max-file-size: 100MB
+      max-request-size: 120MB
+
+mybatis:
+  # 当前 Mapper 均为注解 SQL，无 XML；若写 classpath:mapper/*.xml 且目录不存在会导致启动失败
+  type-aliases-package: com.huohuohuo.forum.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.impl.Slf4jImpl
+
+# 探索页「综合」推荐流排序参数（见 RankingProperties），改完重启生效
+forum:
+  # 跨域来源，逗号分隔；同域部署（Nginx 反代）留空即可。
+  # 手机 APP / PWA 跨域访问时填实际地址，例如 https://forum.example.com
+  cors:
+    allowed-origins: ""
+  ranking:
+    # 互动权重：点赞/评论/收藏/分享/浏览
+    like-weight: 3
+    reply-weight: 5
+    collect-weight: 4
+    share-weight: 6
+    view-weight: 0.05
+    # 精华帖加成系数，1 表示不加成
+    featured-boost: 1.5
+    # 时间衰减半衰期（小时）：每过这么久热度分减半
+    half-life-hours: 72
+
+logging:
+  level:
+    com.huohuohuo.forum.mapper: INFO
+    org.flywaydb: INFO
+    org.springframework.boot.web.embedded.tomcat: INFO

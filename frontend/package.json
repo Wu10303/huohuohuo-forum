@@ -1,0 +1,37 @@
+{
+  "name": "huohuohuo-forum-web",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/make-icons.mjs",
+    "cap:copy": "npm run build && npx cap copy",
+    "cap:sync": "npm run build && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
+    "@stomp/stompjs": "^7.5.0",
+    "axios": "^1.21.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.23",
+    "lucide-vue-next": "^1.0.0",
+    "sockjs-client": "^1.6.1",
+    "tailwind-merge": "^3.7.3",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.1"
+  },
+  "overrides": {
+    "websocket-driver": "0.8.3"
+  }
+}

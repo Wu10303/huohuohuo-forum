@@ -1,0 +1,34 @@
+# 本地凭据（真实值只放在这里，不要提交）
+.env
+.env.*
+!.env.example
+config/application-local.yml
+**/application-local.yml
+
+# 构建产物与依赖
+target/
+frontend/dist/
+frontend/node_modules/
+node_modules/
+
+# 运行时生成物
+uploads/
+docs/generated/
+dist.zip
+src/log
+docs/log
+
+# 个人文档与采集数据（不进仓库）
+docs/paper/
+docs/*.docx
+docs/*.pdf
+frontend/src/data.md
+log12.txt
+
+# 编辑器 / 系统
+.idea/
+.trae/
+.cursor/
+.vscode/
+.DS_Store
+*.log

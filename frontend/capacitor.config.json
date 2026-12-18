@@ -1,0 +1,10 @@
+{
+  "appId": "com.huohuohuo.forum",
+  "appName": "火火火论坛",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "iosScheme": "http",
+    "cleartext": true
+  }
+}
