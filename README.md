@@ -17,7 +17,6 @@ huohuohuo-forum/
 │   └── static/images/               # 默认头像等静态资源
 ├── frontend/                       # Vue 3 + Vite 5 单页应用
 ├── docs/product/                   # PRD / 信息架构 / 数据模型 / 迭代路线图
-├── docs/paper/                     # 论文前置部分（摘要、目录）
 ├── init-database.sql               # 仅创建空数据库
 └── start.md                        # 启动速查
 ```
